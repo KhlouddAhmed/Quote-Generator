@@ -4,6 +4,8 @@ var quoteScreen = document.getElementById("quoteScreen");
 
 var signInForm = document.getElementById("signInForm");
 var signUpForm = document.getElementById("signUpForm");
+var signInEmail = document.getElementById("signInEmail");
+var signUpName = document.getElementById("signUpName");
 var successBox = document.getElementById("successBox");
 var successText = document.getElementById("successText");
 var enterButton = document.getElementById("enterButton");
@@ -15,7 +17,6 @@ var welcomeHeading = document.getElementById("welcomeHeading");
 var quoteText = document.getElementById("quoteText");
 var quoteAuthor = document.getElementById("quoteAuthor");
 var quoteStatus = document.getElementById("quoteStatus");
-
 var newQuoteButton = document.getElementById("newQuoteButton");
 var signOutButton = document.getElementById("signOutButton");
 
@@ -33,10 +34,10 @@ var quotes = [
     { text: "The best way to predict the future is to create it.", author: "Peter Drucker" }
 ];
 
-var lastIndex = -1;
+var recentIndexes = [];
 var currentName = "";
 
-
+// text for the dark side panel (changes with the mode)
 var storyContent = {
     signin: {
         title: "Find the words you needed today.",
@@ -48,87 +49,6 @@ var storyContent = {
     }
 };
 
-// ===== error helpers =====
-// every input has an error paragraph with the id: inputId + "Error"
-function showError(input, message) {
-    var errorBox = document.getElementById(input.id + "Error");
-    input.classList.add("invalid");
-    input.setAttribute("aria-invalid", "true");
-    errorBox.textContent = message;
-}
-
-function clearError(input) {
-    var errorBox = document.getElementById(input.id + "Error");
-    input.classList.remove("invalid");
-    input.removeAttribute("aria-invalid");
-    errorBox.textContent = "";
-}
-
-// ===== validation (each returns true if the value is OK) =====
-function checkName(input) {
-    var value = input.value.trim();
-
-    if (value === "") {
-        showError(input, "Please enter your name.");
-        return false;
-    }
-    if (value.length < 2) {
-        showError(input, "Your name needs at least 2 letters.");
-        return false;
-    }
-    // letters, spaces, dot, apostrophe, hyphen only (no numbers)
-    if (!/^[A-Za-z\u00C0-\u024F\u0600-\u06FF .'-]+$/.test(value)) {
-        showError(input, "Use letters only. No numbers or symbols please.");
-        return false;
-    }
-
-    clearError(input);
-    return true;
-}
-
-function checkEmail(input) {
-    var value = input.value.trim();
-    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // something@something.xx
-
-    if (value === "") {
-        showError(input, "Please enter your email address.");
-        return false;
-    }
-    if (!emailPattern.test(value)) {
-        showError(input, "That email doesn't look right. Try something like student@example.com");
-        return false;
-    }
-
-    clearError(input);
-    return true;
-}
-
-function checkPassword(input) {
-    var value = input.value;
-
-    if (value === "") {
-        showError(input, "Please enter a password.");
-        return false;
-    }
-    if (value.length < 8) {
-        showError(input, "Your password needs at least 8 characters (now it has " + value.length + ").");
-        return false;
-    }
-
-    clearError(input);
-    return true;
-}
-
-// the right check using the data-check attribute from the HTML
-function checkInput(input) {
-    var type = input.dataset.check;
-
-    if (type === "name") return checkName(input);
-    if (type === "email") return checkEmail(input);
-    if (type === "password") return checkPassword(input);
-    return true;
-}
-
 // ===== switch between sign in and sign up =====
 function setMode(mode) {
     authScreen.dataset.mode = mode;
@@ -139,114 +59,45 @@ function setMode(mode) {
 
     storyTitle.textContent = storyContent[mode].title;
     storyText.textContent = storyContent[mode].text;
+
+    // put the cursor in the first field of the form we just opened
+    if (mode === "signup") {
+        signUpName.focus();
+    } else {
+        signInEmail.focus();
+    }
 }
 
-// clear all errors and values from a form
-function resetForm(form) {
-    form.reset();
-    var inputs = form.querySelectorAll("input");
-    for (var i = 0; i < inputs.length; i++) {
-        clearError(inputs[i]);
-    }
+// ===== show / hide password =====
+function setPasswordHidden(button) {
+    var passwordInput = document.getElementById(button.getAttribute("aria-controls"));
+    passwordInput.type = "password";
+    button.textContent = "Show";
+    button.setAttribute("aria-pressed", "false");
 }
 
 // ===== random quote =====
 function showRandomQuote() {
-    var index;
+    var index = Math.floor(Math.random() * quotes.length);
 
-    do {
+    // pick again if we showed this one recently
+    while (recentIndexes.includes(index)) {
         index = Math.floor(Math.random() * quotes.length);
-    } while (index === lastIndex);
+    }
 
-    lastIndex = index;
+    recentIndexes.push(index);
+
+    // only remember the last 5 (must stay smaller than the number of quotes)
+    if (recentIndexes.length > 5) {
+        recentIndexes.shift();
+    }
+
     quoteText.textContent = quotes[index].text;
     quoteAuthor.textContent = "\u2014 " + quotes[index].author;
 }
 
-// ===== form submit (same function for both forms) =====
-function handleSubmit(event) {
-    event.preventDefault(); // stop the page reload
-
-    var form = event.target;
-    var inputs = form.querySelectorAll("input");
-    var allValid = true;
-
-    // check every field so ALL the errors show at once
-    for (var i = 0; i < inputs.length; i++) {
-        if (!checkInput(inputs[i])) {
-            allValid = false;
-        }
-    }
-
-    if (!allValid) {
-        // send the user to the first wrong field
-        form.querySelector(".invalid").focus();
-        return;
-    }
-
-    // work out the name to show
-    if (form.id === "signUpForm") {
-        currentName = form.elements["name"].value.trim();
-        successText.textContent = "Your account was created. Nice to meet you, " + currentName + "!";
-    } else {
-        var email = form.elements["email"].value.trim();
-        currentName = email.split("@")[0];
-
-        // sign in = go straight to the quotes (no extra button)
-        openQuoteScreen(true);
-        return;
-    }
-
-    // show the success message instead of the forms
-    signInForm.hidden = true;
-    signUpForm.hidden = true;
-    successBox.hidden = false;
-    enterButton.focus();
-}
-
-signInForm.addEventListener("submit", handleSubmit);
-signUpForm.addEventListener("submit", handleSubmit);
-
-// ===== live feedback: re-check a wrong field while the user fixes it =====
-var allInputs = document.querySelectorAll("input[data-check]");
-for (var i = 0; i < allInputs.length; i++) {
-    allInputs[i].addEventListener("input", function (event) {
-        if (event.target.classList.contains("invalid")) {
-            checkInput(event.target);
-        }
-    });
-}
-
-// ===== sign in <-> sign up buttons =====
-var modeButtons = document.querySelectorAll("[data-mode-toggle]");
-for (var j = 0; j < modeButtons.length; j++) {
-    modeButtons[j].addEventListener("click", function (event) {
-        setMode(event.target.dataset.modeToggle);
-    });
-}
-
-// ===== show / hide password buttons =====
-var toggleButtons = document.querySelectorAll("[data-password-toggle]");
-for (var k = 0; k < toggleButtons.length; k++) {
-    toggleButtons[k].addEventListener("click", function (event) {
-        var button = event.target;
-        var passwordInput = button.previousElementSibling;
-
-        if (passwordInput.type === "password") {
-            passwordInput.type = "text";
-            button.textContent = "Hide";
-            button.setAttribute("aria-pressed", "true");
-        } else {
-            passwordInput.type = "password";
-            button.textContent = "Show";
-            button.setAttribute("aria-pressed", "false");
-        }
-    });
-}
-
 // ===== open the quote screen =====
-// showBanner = true when the user just signed in (shows a green success message)
-function openQuoteScreen(showBanner) {
+function openQuoteScreen() {
     authScreen.hidden = true;
     quoteScreen.hidden = false;
 
@@ -256,21 +107,71 @@ function openQuoteScreen(showBanner) {
     welcomeHeading.focus();
 }
 
-// after sign up, the user clicks the button on the success box
-enterButton.addEventListener("click", function () {
-    openQuoteScreen(false);
+// ===== sign in: valid -> straight to the quotes =====
+signInForm.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop the page reload
+
+    var email = signInForm.elements["email"].value.trim();
+
+    // "khloud.ahmed@mail.com" -> "khloud ahmed"
+    currentName = email.split("@")[0].replace(/[._-]+/g, " ");
+
+    openQuoteScreen();
 });
 
-// ===== new quote =====
+// ===== sign up: valid -> success message, then the button =====
+signUpForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    currentName = signUpForm.elements["name"].value.trim();
+    successText.textContent = "Your account was created. Nice to meet you, " + currentName + "!";
+
+    signInForm.hidden = true;
+    signUpForm.hidden = true;
+    successBox.hidden = false;
+    enterButton.focus();
+});
+
+enterButton.addEventListener("click", openQuoteScreen);
+
+// ===== buttons =====
+var modeButtons = document.querySelectorAll("[data-mode-toggle]");
+for (var i = 0; i < modeButtons.length; i++) {
+    modeButtons[i].addEventListener("click", function (event) {
+        setMode(event.target.dataset.modeToggle);
+    });
+}
+
+var toggleButtons = document.querySelectorAll("[data-password-toggle]");
+for (var j = 0; j < toggleButtons.length; j++) {
+    toggleButtons[j].addEventListener("click", function (event) {
+        var button = event.target;
+        var passwordInput = document.getElementById(button.getAttribute("aria-controls"));
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            button.textContent = "Hide";
+            button.setAttribute("aria-pressed", "true");
+        } else {
+            setPasswordHidden(button);
+        }
+    });
+}
+
 newQuoteButton.addEventListener("click", function () {
     showRandomQuote();
     quoteStatus.textContent = "A new quote is ready.";
 });
 
-// ===== sign out =====
 signOutButton.addEventListener("click", function () {
-    resetForm(signInForm);
-    resetForm(signUpForm);
+    signInForm.reset();
+    signUpForm.reset();
+
+    // make sure the passwords are hidden again
+    for (var k = 0; k < toggleButtons.length; k++) {
+        setPasswordHidden(toggleButtons[k]);
+    }
+
     quoteScreen.hidden = true;
     authScreen.hidden = false;
     setMode("signin");
