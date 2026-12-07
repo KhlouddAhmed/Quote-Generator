@@ -66,7 +66,3 @@ session-06-quote-generator/
 ## Notes
 
 This is a practice project. Nothing is saved or sent anywhere, so use sample details.
-
-## Author
-
-Your name here - GDG on Campus CIC Front-End track
