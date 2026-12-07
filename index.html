@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign up, sign in and get a random quote.">
+    <title>Blue Hour - Random Quote Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/main.css">
+
+    <script src="js/index.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to the main content</a>
+
+    <main class="page" id="main-content">
+
+        <!-- ===== sign in / sign up ===== -->
+        <section class="auth-card" id="authScreen" data-mode="signin" aria-labelledby="storyTitle">
+
+            <!-- dark side panel -->
+            <aside class="story">
+                <p class="brand"><span class="brand-mark" aria-hidden="true">&#9790;</span> Blue Hour</p>
+
+                <div class="story-text">
+                    <p class="eyebrow">Take a quiet minute</p>
+                    <h1 id="storyTitle">Find the words you needed today.</h1>
+                    <p id="storyText">Sign in and we will pick a quote just for you.</p>
+                </div>
+
+                <p class="story-footer">One quote at a time.</p>
+            </aside>
+
+            <!-- white side with form -->
+            <div class="forms-panel">
+
+                <!-- SIGN IN FORM -->
+                <form id="signInForm" novalidate aria-labelledby="signInTitle">
+                    <p class="kicker">Welcome back</p>
+                    <h2 id="signInTitle">Sign in</h2>
+                    <p class="intro">Your next quote is waiting.</p>
+
+                    <div class="field">
+                        <label for="signInEmail">Email address</label>
+                        <input type="email" id="signInEmail" name="email" data-check="email" autocomplete="username"
+                            aria-describedby="signInEmailHint signInEmailError" required>
+                        <p class="hint-text" id="signInEmailHint">Enter an email address like student@example.com.</p>
+                        <p class="error-text" id="signInEmailError"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="signInPassword">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="signInPassword" name="password" data-check="password"
+                                autocomplete="current-password"
+                                aria-describedby="signInPasswordHint signInPasswordError" required>
+                            <button type="button" class="toggle-btn" data-password-toggle
+                                aria-pressed="false">Show</button>
+                        </div>
+                        <p class="hint-text" id="signInPasswordHint">Enter at least 8 characters.</p>
+                        <p class="error-text" id="signInPasswordError"></p>
+                    </div>
+
+                    <button type="submit" class="main-btn">Sign in</button>
+
+                    <p class="switch-text">New here?
+                        <button type="button" class="link-btn" data-mode-toggle="signup">Create an account</button>
+                    </p>
+                    <p class="demo-note">Practice project only. Use sample details, nothing is saved.</p>
+                </form>
+
+                <!-- SIGN UP FORM -->
+                <form id="signUpForm" novalidate aria-labelledby="signUpTitle" hidden>
+                    <p class="kicker">Start fresh</p>
+                    <h2 id="signUpTitle">Create an account</h2>
+                    <p class="intro">Just three details and you are in.</p>
+
+                    <div class="field">
+                        <label for="signUpName">Your name</label>
+                        <input type="text" id="signUpName" name="name" data-check="name" autocomplete="name"
+                            aria-describedby="signUpNameHint signUpNameError" required>
+                        <p class="hint-text" id="signUpNameHint">Use letters and spaces; a period, apostrophe, or hyphen
+                            is okay.</p>
+                        <p class="error-text" id="signUpNameError"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="signUpEmail">Email address</label>
+                        <input type="email" id="signUpEmail" name="email" data-check="email" autocomplete="username"
+                            aria-describedby="signUpEmailHint signUpEmailError" required>
+                        <p class="hint-text" id="signUpEmailHint">Enter an email address like student@example.com.</p>
+                        <p class="error-text" id="signUpEmailError"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="signUpPassword">Create a password</label>
+                        <div class="password-box">
+                            <input type="password" id="signUpPassword" name="password" data-check="password"
+                                autocomplete="new-password" aria-describedby="signUpPasswordHint signUpPasswordError"
+                                required>
+                            <button type="button" class="toggle-btn" data-password-toggle
+                                aria-pressed="false">Show</button>
+                        </div>
+                        <p class="hint-text" id="signUpPasswordHint">Use at least 8 characters for this demo.</p>
+                        <p class="error-text" id="signUpPasswordError"></p>
+                    </div>
+
+                    <button type="submit" class="main-btn">Create account</button>
+
+                    <p class="switch-text">Already joined?
+                        <button type="button" class="link-btn" data-mode-toggle="signin">Sign in</button>
+                    </p>
+                    <p class="demo-note">Practice project only. Use sample details, nothing is saved.</p>
+                </form>
+
+                <!-- SUCCESS MESSAGE -->
+                <div class="success-box" id="successBox" role="status" hidden>
+                    <p class="success-title">&#10003; All done!</p>
+                    <p id="successText"></p>
+                    <button type="button" class="main-btn" id="enterButton">Enter the quote generator</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== quote generator ===== -->
+        <section class="quote-screen" id="quoteScreen" aria-labelledby="welcomeHeading" hidden>
+
+            <header class="app-header">
+                <p class="brand dark-brand"><span class="brand-mark" aria-hidden="true">&#9790;</span> Blue Hour</p>
+                <button type="button" class="outline-btn" id="signOutButton">Sign out</button>
+            </header>
+
+            <div class="quote-content">
+                <p class="eyebrow">A small pause for you</p>
+                <h1 id="welcomeHeading" tabindex="-1">Welcome!</h1>
+                <p class="quote-lead">Take a breath. Here is a thought to keep.</p>
+
+                <figure class="quote-card">
+                    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote>
+                        <p id="quoteText"></p>
+                    </blockquote>
+                    <figcaption id="quoteAuthor"></figcaption>
+                </figure>
+
+                <button type="button" class="main-btn" id="newQuoteButton">Give me another quote</button>
+                <p class="quote-status" id="quoteStatus" role="status" aria-live="polite"></p>
+            </div>
+
+        </section>
+
+    </main>
+</body>
+
+</html>

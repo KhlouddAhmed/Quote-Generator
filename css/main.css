@@ -1,0 +1,517 @@
+/* ---------- global ---------- */
+:root {
+  --ink: #16203a;
+  --muted: #5a6378;
+  --blue: #4a5fe0;
+  --blue-dark: #3748b8;
+  --ice: #9fd3ff;
+  --focus: #0f7ae5;
+  --red: #c8283d;
+  --green: #17643a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: #070b1a;
+  background-image: url("../assets/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* never remove the outline without a replacement */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- skip link ---------- */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  padding: 10px 16px;
+  color: white;
+  background: var(--ink);
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- page ---------- */
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ---------- auth card ---------- */
+.auth-card {
+  position: relative;
+  width: min(100%, 980px);
+  min-height: 720px;
+  overflow: hidden;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* dark panel on the left */
+.story {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  color: white;
+  background: linear-gradient(150deg, #1a2b6b, #0e1740 60%, #080d27);
+  transition: transform 0.6s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ice);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.eyebrow,
+.kicker {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+.story-text h1 {
+  margin: 0 0 14px;
+  letter-spacing: -0.04em;
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.story-text p:last-child {
+  margin: 0;
+  color: #d5dcf5;
+}
+
+.story-footer {
+  margin: 0;
+  color: #b9c4ee;
+  font-size: 0.9rem;
+}
+
+/* white panel on the right */
+.forms-panel {
+  width: 50%;
+  min-height: 720px;
+  margin-left: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+  background: white;
+  transition: transform 0.6s ease;
+}
+
+/* when the user picks "sign up" the two panels swap sides */
+.auth-card[data-mode="signup"] .story {
+  transform: translateX(100%);
+}
+
+.auth-card[data-mode="signup"] .forms-panel {
+  transform: translateX(-100%);
+}
+
+.kicker {
+  color: var(--blue);
+}
+
+.forms-panel h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  font-size: 2rem;
+}
+
+.intro {
+  margin: 6px 0 22px;
+  color: var(--muted);
+}
+
+/* ---------- form fields ---------- */
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  color: var(--ink);
+  background: white;
+  border: 2px solid #aab2c5;
+  border-radius: 10px;
+}
+
+input:hover {
+  border-color: var(--blue);
+}
+
+input:focus-visible {
+  border-color: var(--blue);
+}
+
+/* red look for a wrong field (class added in JS) */
+input.invalid {
+  border-color: var(--red);
+  background: #fff6f7;
+}
+
+/* small tips under the inputs */
+.hint-text {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.error-text {
+  min-height: 20px;
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--red);
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 70px;
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: 6px;
+  min-width: 56px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--blue-dark);
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #eceeff;
+}
+
+/* ---------- buttons ---------- */
+.main-btn {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: var(--blue);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.main-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.link-btn {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--blue-dark);
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: #1f2a80;
+}
+
+.outline-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid #b8c0d4;
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.outline-btn:hover {
+  background: #eef1fa;
+  border-color: var(--blue);
+}
+
+.switch-text {
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.demo-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- success box ---------- */
+.success-box {
+  padding: 28px;
+  text-align: center;
+  background: #eefaf2;
+  border: 2px solid #3aa566;
+  border-radius: 16px;
+}
+
+.success-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.success-box p {
+  margin: 0 0 20px;
+  color: var(--green);
+}
+
+.success-box .success-title {
+  margin-bottom: 6px;
+}
+
+/* ---------- quote screen ---------- */
+.quote-screen {
+  width: min(100%, 980px);
+  min-height: 700px;
+  overflow: hidden;
+  background: rgba(248, 250, 255, 0.97);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid #e1e5f0;
+}
+
+.dark-brand {
+  color: var(--ink);
+}
+
+.dark-brand .brand-mark {
+  color: var(--blue);
+  background: #eceeff;
+  border-color: #d3d8fb;
+}
+
+.quote-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+
+.quote-content .eyebrow {
+  color: var(--blue);
+}
+
+.quote-content h1 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  font-size: 2.6rem;
+}
+
+.quote-content h1:focus {
+  outline: none; /* only focused by JS after sign in, not a real control */
+}
+
+.quote-lead {
+  margin: 8px 0 28px;
+  color: var(--muted);
+}
+
+.quote-card {
+  position: relative;
+  width: min(100%, 680px);
+  margin: 0 0 28px;
+  padding: 44px;
+  background: white;
+  border: 1px solid #dfe3f0;
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(22, 32, 58, 0.1);
+}
+
+.quote-mark {
+  display: block;
+  height: 26px;
+  font-family: Georgia, serif;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.quote-card blockquote {
+  margin: 12px 0 18px;
+}
+
+.quote-card blockquote p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.quote-card figcaption {
+  font-weight: bold;
+  color: var(--blue-dark);
+}
+
+.quote-content .main-btn {
+  width: auto;
+  min-width: 230px;
+}
+
+.quote-status {
+  min-height: 24px;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- phones and small screens ---------- */
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .page {
+    align-items: start;
+    padding: 14px;
+  }
+
+  .auth-card {
+    min-height: 0;
+  }
+
+  /* stack the panels instead of side by side */
+  .story {
+    position: static;
+    width: 100%;
+    padding: 28px 24px;
+    gap: 24px;
+    transform: none !important;
+  }
+
+  .story-text h1 {
+    font-size: 1.9rem;
+  }
+
+  .story-footer {
+    display: none;
+  }
+
+  .forms-panel {
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+    padding: 28px 22px;
+    transform: none !important;
+  }
+
+  .quote-card {
+    padding: 28px 20px;
+  }
+
+  .quote-card blockquote p {
+    font-size: 1.4rem;
+  }
+
+  .quote-content .main-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .forms-panel,
+  .main-btn {
+    transition: none;
+  }
+}
