@@ -44,23 +44,6 @@ a:focus-visible {
   display: none !important;
 }
 
-/* ---------- skip link ---------- */
-.skip-link {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  z-index: 10;
-  padding: 10px 16px;
-  color: white;
-  background: var(--ink);
-  border-radius: 8px;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
 /* ---------- page ---------- */
 .page {
   min-height: 100vh;
@@ -213,10 +196,14 @@ input:focus-visible {
   border-color: var(--blue);
 }
 
-/* red look for a wrong field (class added in JS) */
-input.invalid {
+/* red look for a wrong field (shows after the user typed or tried to submit) */
+input:user-invalid {
   border-color: var(--red);
   background: #fff6f7;
+}
+
+input:user-invalid:focus-visible {
+  outline-color: var(--red);
 }
 
 /* small tips under the inputs */
@@ -224,14 +211,6 @@ input.invalid {
   margin: 6px 0 0;
   font-size: 0.8rem;
   color: var(--muted);
-}
-
-.error-text {
-  min-height: 20px;
-  margin: 3px 0 0;
-  font-size: 0.85rem;
-  font-weight: bold;
-  color: var(--red);
 }
 
 .password-box {
@@ -387,7 +366,6 @@ input.invalid {
   text-align: center;
 }
 
-
 .quote-content .eyebrow {
   color: var(--blue);
 }
@@ -399,7 +377,7 @@ input.invalid {
 }
 
 .quote-content h1:focus {
-  outline: none; /* only focused by JS after sign in, not a real control */
+  outline: none;  /* only focused by JS after sign in not a real control */
 }
 
 .quote-lead {
@@ -455,7 +433,7 @@ input.invalid {
   color: var(--muted);
 }
 
-/* ---------- phones and small screens ---------- */
+/* ----------  small screens ---------- */
 @media (max-width: 700px) {
   body {
     background-attachment: scroll;
@@ -509,6 +487,7 @@ input.invalid {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .story,
   .forms-panel,
   .main-btn {
