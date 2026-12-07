@@ -7,20 +7,18 @@
     <meta name="description" content="Sign up, sign in and get a random quote.">
     <title>Blue Hour - Random Quote Generator</title>
 
+    <link rel="icon" type="image/png" href="assets/blue-moon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="icon" type="image/png" href="assets/blue-moon.png">
-    
     <link rel="stylesheet" href="css/main.css">
 
     <script src="js/index.js" defer></script>
 </head>
 
 <body>
-    <a class="skip-link" href="#main-content">Skip to the main content</a>
-
     <main class="page" id="main-content">
 
         <!-- ===== sign in / sign up ===== -->
@@ -43,30 +41,27 @@
             <div class="forms-panel">
 
                 <!-- SIGN IN FORM -->
-                <form id="signInForm" novalidate aria-labelledby="signInTitle">
+                <form id="signInForm" aria-labelledby="signInTitle">
                     <p class="kicker">Welcome back</p>
                     <h2 id="signInTitle">Sign in</h2>
                     <p class="intro">Your next quote is waiting.</p>
 
                     <div class="field">
                         <label for="signInEmail">Email address</label>
-                        <input type="email" id="signInEmail" name="email" data-check="email" autocomplete="username"
-                            aria-describedby="signInEmailHint signInEmailError" required>
+                        <input type="email" id="signInEmail" name="email" autocomplete="username"
+                            aria-describedby="signInEmailHint" required>
                         <p class="hint-text" id="signInEmailHint">Enter an email address like student@example.com.</p>
-                        <p class="error-text" id="signInEmailError"></p>
                     </div>
 
                     <div class="field">
                         <label for="signInPassword">Password</label>
                         <div class="password-box">
-                            <input type="password" id="signInPassword" name="password" data-check="password"
-                                autocomplete="current-password"
-                                aria-describedby="signInPasswordHint signInPasswordError" required>
-                            <button type="button" class="toggle-btn" data-password-toggle
+                            <input type="password" id="signInPassword" name="password" minlength="8"
+                                autocomplete="current-password" aria-describedby="signInPasswordHint" required>
+                            <button type="button" class="toggle-btn" data-password-toggle aria-controls="signInPassword"
                                 aria-pressed="false">Show</button>
                         </div>
                         <p class="hint-text" id="signInPasswordHint">Enter at least 8 characters.</p>
-                        <p class="error-text" id="signInPasswordError"></p>
                     </div>
 
                     <button type="submit" class="main-btn">Sign in</button>
@@ -78,39 +73,36 @@
                 </form>
 
                 <!-- SIGN UP FORM -->
-                <form id="signUpForm" novalidate aria-labelledby="signUpTitle" hidden>
+                <form id="signUpForm" aria-labelledby="signUpTitle" hidden>
                     <p class="kicker">Start fresh</p>
                     <h2 id="signUpTitle">Create an account</h2>
                     <p class="intro">Just three details and you are in.</p>
 
                     <div class="field">
                         <label for="signUpName">Your name</label>
-                        <input type="text" id="signUpName" name="name" data-check="name" autocomplete="name"
-                            aria-describedby="signUpNameHint signUpNameError" required>
+                        <input type="text" id="signUpName" name="name" maxlength="100" pattern="[\p{L}\p{M} .'\-]+"
+                            title="Use letters and spaces. Periods, apostrophes, and hyphens are also allowed."
+                            autocomplete="name" aria-describedby="signUpNameHint" required>
                         <p class="hint-text" id="signUpNameHint">Use letters and spaces; a period, apostrophe, or hyphen
                             is okay.</p>
-                        <p class="error-text" id="signUpNameError"></p>
                     </div>
 
                     <div class="field">
                         <label for="signUpEmail">Email address</label>
-                        <input type="email" id="signUpEmail" name="email" data-check="email" autocomplete="username"
-                            aria-describedby="signUpEmailHint signUpEmailError" required>
+                        <input type="email" id="signUpEmail" name="email" autocomplete="username"
+                            aria-describedby="signUpEmailHint" required>
                         <p class="hint-text" id="signUpEmailHint">Enter an email address like student@example.com.</p>
-                        <p class="error-text" id="signUpEmailError"></p>
                     </div>
 
                     <div class="field">
                         <label for="signUpPassword">Create a password</label>
                         <div class="password-box">
-                            <input type="password" id="signUpPassword" name="password" data-check="password"
-                                autocomplete="new-password" aria-describedby="signUpPasswordHint signUpPasswordError"
-                                required>
-                            <button type="button" class="toggle-btn" data-password-toggle
+                            <input type="password" id="signUpPassword" name="password" minlength="8"
+                                autocomplete="new-password" aria-describedby="signUpPasswordHint" required>
+                            <button type="button" class="toggle-btn" data-password-toggle aria-controls="signUpPassword"
                                 aria-pressed="false">Show</button>
                         </div>
                         <p class="hint-text" id="signUpPasswordHint">Use at least 8 characters for this demo.</p>
-                        <p class="error-text" id="signUpPasswordError"></p>
                     </div>
 
                     <button type="submit" class="main-btn">Create account</button>
@@ -160,5 +152,7 @@
 
     </main>
 </body>
+
+<script src="Bonus/bonus.js" defer></script> <!-- bonus tasks -->
 
 </html>
